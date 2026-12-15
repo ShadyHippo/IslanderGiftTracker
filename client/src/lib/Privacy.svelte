@@ -39,7 +39,7 @@
 </script>
 
 <div class="min-h-screen bg-green-50 dark:bg-black">
-  <header class="sticky top-0 z-10 border-b border-green-200 bg-white/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur dark:border-green-800 dark:bg-green-950/95">
+  <header class="safe-top sticky top-0 z-10 border-b border-green-200 bg-white/95 px-4 pb-3 backdrop-blur dark:border-green-800 dark:bg-green-950/95">
     <button
       onclick={() => void navigate('/')}
       class="rounded-lg border border-green-300 bg-white px-3 py-1.5 text-sm text-green-800 hover:bg-green-100 dark:border-green-700 dark:bg-green-950 dark:text-green-100 dark:hover:bg-green-800"

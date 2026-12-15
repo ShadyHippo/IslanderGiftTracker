@@ -175,7 +175,7 @@
 </script>
 
 <div class="flex min-h-screen flex-col bg-green-50 dark:bg-black">
-  <header class="sticky top-0 z-10 border-b border-green-200 bg-white/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur dark:border-green-800 dark:bg-green-950/95">
+  <header class="safe-top sticky top-0 z-10 border-b border-green-200 bg-white/95 px-4 pb-3 backdrop-blur dark:border-green-800 dark:bg-green-950/95">
     <div class="mb-3 flex items-center justify-between gap-2">
       <div class="flex min-w-0 items-center gap-2">
         <ConnectionStatus />

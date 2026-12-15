@@ -161,7 +161,7 @@
       <SaveBadges />
     {/if}
     {#if refdb.status === 'downloading' || (refdb.status === 'initializing' && refdb.downloaded)}
-      <div class="fixed inset-x-0 top-0 z-50 flex flex-col items-center gap-1 bg-amber-100/95 px-4 py-2 text-center text-sm font-medium text-amber-900 shadow backdrop-blur dark:bg-amber-950/70 dark:text-amber-200" style="padding-top: env(safe-area-inset-top, 12px)">
+      <div class="fixed inset-x-0 top-0 z-50 flex flex-col items-center gap-1 bg-amber-100/95 px-4 py-2 text-center text-sm font-medium text-amber-900 shadow backdrop-blur dark:bg-amber-950/70 dark:text-amber-200" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem)">
         <span class="flex items-center gap-2">
           <span class="h-3 w-3 animate-spin rounded-full border-2 border-amber-900/30 border-t-amber-900"></span>
           {#if refdb.status === 'downloading'}

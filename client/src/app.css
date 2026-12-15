@@ -13,9 +13,36 @@
 }
 
 html {
-  /* Status-bar clearance lives on the sticky headers (they carry
-     env(safe-area-inset-top) themselves and are pinned at every scroll
-     position) — padding it here too stacked the inset twice and left a
-     large blank band above the headings. */
+  /* Home-indicator clearance: the floating save badges sit above this inset
+     and the sticky headers handle the top inset themselves. */
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Status-bar clearance lives on the sticky headers (they are pinned at every
+   scroll position). Add the header's normal top padding on top of the inset:
+   on iOS the opaque status-bar area can be a few px taller than the reported
+   env(safe-area-inset-top), and starting content flush at the inset clipped
+   the top of the header row. `max(1rem, env())` had no headroom; `env() + 1rem`
+   keeps the same 1rem minimum on devices with no inset and leaves breathing
+   room below the status bar on notched/Island ones. */
+.safe-top {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+}
+.safe-top-sm {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+}
+/* Standalone iOS can briefly report env(safe-area-inset-top) as 0 on cold
+   launch; keep a notch/Island-sized floor there so the header can't end up
+   under the status bar. The geometry query keeps the floor to portrait
+   notched/Island iPhones (SE/home-button phones and iPads keep their normal
+   padding, and landscape has no top inset). Desktop/browser is unaffected. */
+@media (display-mode: standalone) and (orientation: portrait) and (max-width: 500px) and (min-height: 780px) {
+  @supports (-webkit-touch-callout: none) {
+    .safe-top {
+      padding-top: max(3.75rem, calc(env(safe-area-inset-top, 0px) + 1rem));
+    }
+    .safe-top-sm {
+      padding-top: max(3.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+    }
+  }
 }
